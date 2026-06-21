@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: student_management_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Postsql345
+      POSTGRES_DB: student_management
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    container_name: student_management_web
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:Postsql345@db:5432/student_management
+      - SECRET_KEY=super-secret-key-student-management-api-2026
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
