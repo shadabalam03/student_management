@@ -61,6 +61,10 @@ def get_current_user_optional(db: Session = Depends(get_db), token: Optional[str
     return get_current_user(db, token)
 
 
+def get_current_student_id(current_user = Depends(get_current_user)):
+    return current_user.id
+
+
 def get_current_admin(current_user = Depends(get_current_user)):
     if current_user.role != UserRole.admin.value:
         raise ForbiddenException("Admin role required")

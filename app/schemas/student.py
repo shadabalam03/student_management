@@ -11,10 +11,10 @@ class StudentBase(BaseModel):
     student_id: str
     age: int
     email: EmailStr
-    role: UserRole = UserRole.student
 
 class StudentCreate(StudentBase):
     password: str
+    role: Optional[UserRole] = UserRole.student
 
 class StudentUpdate(BaseModel):
     student_name: Optional[str] = None
@@ -25,6 +25,7 @@ class StudentUpdate(BaseModel):
 
 class StudentResponse(StudentBase):
     id: int
+    role: UserRole
 
     class Config:
         from_attributes = True
@@ -36,4 +37,3 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     student_id: Optional[str] = None
     role: Optional[UserRole] = None
-    id: Optional[int] = None
