@@ -14,14 +14,12 @@ router = APIRouter(tags=["authentication"])
 def login_for_access_token(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     student_service = StudentService()
     
-    # Try finding student by email first
     student = student_service.repo.get_by_email(db, form_data.username)
     if not student:
-        # Fallback to student_id
         student = student_service.repo.get_by_student_id(db, form_data.username)
         
     if not student or not verify_password(form_data.password, student.hashed_password):
         raise UnauthorizedException("Incorrect email/student ID or password")
         
-    access_token = create_access_token(data={"sub": student.student_id})
+    access_token = create_access_token(data={"sub": student.student_id, "role": student.role})
     return {"access_token": access_token, "token_type": "bearer"}

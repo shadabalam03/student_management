@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 
 from app.db.base import Base
 from app.db.session import engine
@@ -22,7 +22,7 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Student Management API",
-    description="A clean-architecture REST API for Student, Course, and Enrollment management with JWT Authentication.",
+    description="A clean-architecture REST API for Student, Course, and Enrollment management with JWT Authentication and role-based access control.",
     version="1.0.0"
 )
 

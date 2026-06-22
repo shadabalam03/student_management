@@ -11,6 +11,7 @@ class Student(Base):
     student_id = Column(String(50), unique=True)
     age = Column(Integer)
     email = Column(String(100), unique=True)
+    role = Column(String(20), nullable=False, default="student")
     hashed_password = Column(String(255), nullable=False)
 
-    enrollments = relationship("Enrollment", back_populates="student", cascade="all, delete-orphan")
+    enrollments = relationship("Enrollment", back_populates="student", cascade="all, delete-orphan")
